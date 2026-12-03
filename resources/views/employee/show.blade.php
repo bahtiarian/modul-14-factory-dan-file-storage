@@ -30,6 +30,16 @@
                         <label for="position" class="form-label">Position</label>
                         <h5>{{ $employee->position->name }}</h5>
                     </div>
+                    <div class="col-md-12 mb-3">
+                        <label for="cv" class="form-label">Curriculum Vitae (CV)</label>
+                        @if ($employee->original_filename)
+                            <h5>{{ $employee->original_filename }}</h5>
+                            <a href="{{ route('employees.downloadFile', ['employeeId' => $employee->id]) }}"
+                                class="btn btn-dark btn-sm mt-2"><i class="bi-download me-1"></i> Download CV</a>
+                        @else
+                            <h5>Tidak ada</h5>
+                        @endif
+                    </div>
                 </div>
                 <hr>
                 <div class="row">

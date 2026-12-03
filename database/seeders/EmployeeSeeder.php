@@ -5,6 +5,8 @@ namespace Database\Seeders;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use App\Models\Employee;
+use App\Models\Position;
 
 class EmployeeSeeder extends Seeder
 {
@@ -36,6 +38,11 @@ class EmployeeSeeder extends Seeder
                 'position_id' => 3
             ],
         ]);
+        // FACTORY
+        Employee::factory()
+            ->count(10)
+            ->recycle(Position::all())
+            ->create();
     }
 }
 

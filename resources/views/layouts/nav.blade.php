@@ -15,13 +15,16 @@
                 <hr class="d-md-none text-white-50">
 
                 <ul class="navbar-nav flex-row flex-wrap">
-                    <li class="nav-item col-2 col-md-auto"><a href="{{ route('home') }}" class="nav-link @if($currentRouteName == 'home') active @endif">Home</a></li>
-                    <li class="nav-item col-2 col-md-auto"><a href="{{ route('employees.index') }}" class="nav-link @if($currentRouteName == 'employees.index') active @endif">Employee</a></li>
+                    <li class="nav-item col-2 col-md-auto"><a href="{{ route('home') }}" class="nav-link 
+                        @if($currentRouteName == 'home') active @endif">Home</a></li>
+                    <li class="nav-item col-2 col-md-auto"><a href="{{ route('employees.index') }}" class="nav-link 
+                        @if($currentRouteName == 'employees.index') active @endif">Employee</a></li>
                 </ul>
 
                 <hr class="d-md-none text-white-50">
 
-                <a href="{{ route('profile') }}" class="btn btn-outline-light my-2 ms-md-auto"><i class="bi-person-circle me-1"></i> {{ Auth::user()->name }}</a>
+                <a href="{{ route('profile') }}" class="btn btn-outline-light my-2 ms-md-auto"><i class="bi-person-circle me-1">
+                    </i> {{ Auth::user()->name }}</a>
                 <form action="{{ route('logout') }}" method="POST" class="ms-md-2">
                     @csrf
                     <button type="submit" class="btn btn-light my-2"><i class="bi-box-arrow-right me-1"></i> Logout</button>
